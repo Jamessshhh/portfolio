@@ -1998,21 +1998,48 @@ input, textarea { font: inherit; }
   setupCopyBtn('copyPhoneBtn', 'copyPhoneFeedback');
 
   /* ─── Contact form ─── */
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('.btn');
-      const orig = btn.innerHTML;
-      btn.innerHTML = 'Message sent!';
-      btn.style.pointerEvents = 'none';
-      setTimeout(() => {
-        btn.innerHTML = orig;
-        btn.style.pointerEvents = '';
+  /* ─── Contact form ─── */
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('.btn');
+    const orig = btn.innerHTML;
+    
+    // Show loading state
+    btn.innerHTML = 'Sending...';
+    btn.style.pointerEvents = 'none';
+
+    // Gather form data
+    const formData = new FormData(contactForm);
+    
+    // Your Web3Forms access key
+    formData.append("access_key", "e905afcb-159c-4de3-a155-82c987a0cb36");
+
+    try {
+      // Send data to Web3Forms API
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      if (response.ok) {
+        btn.innerHTML = 'Message sent!';
         contactForm.reset();
-      }, 2500);
-    });
-  }
+      } else {
+        btn.innerHTML = 'Something went wrong.';
+      }
+    } catch (error) {
+      btn.innerHTML = 'Error sending message.';
+    }
+
+    // Reset button after 3 seconds
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.pointerEvents = '';
+    }, 3000);
+  });
+}
 
   /* ─── Smooth nav clicks (fallback for browsers that don't support CSS scroll-behavior) ─── */
   document.querySelectorAll('a[href^="#"]').forEach(a => {
