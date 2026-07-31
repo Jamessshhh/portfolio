@@ -1697,16 +1697,24 @@ input, textarea { font: inherit; }
       <div class="contact-cta">Let's work<br/><span>together</span></div>
       <p class="contact-desc">Interested in ML research, geospatial AI, or full-stack projects? I'm always open to new opportunities and collaborations.</p>
       <form class="contact-form" id="contactForm">
-        <div class="contact-form-row">
-          <input type="text" placeholder="Your name" required />
-          <input type="email" placeholder="Your email" required />
-        </div>
-        <input type="text" placeholder="Subject" />
-        <textarea placeholder="Your message..." required></textarea>
-        <button type="submit" class="btn btn-primary">Send Message
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
-      </form>
+  <div class="contact-form-row">
+    <!-- MUST have name="name" -->
+    <input type="text" name="name" placeholder="Your name" required />
+    
+    <!-- MUST have name="email" -->
+    <input type="email" name="email" placeholder="Your email" required />
+  </div>
+  
+  <!-- MUST have name="subject" -->
+  <input type="text" name="subject" placeholder="Subject" />
+  
+  <!-- MUST have name="message" -->
+  <textarea name="message" placeholder="Your message..." required></textarea>
+  
+  <button type="submit" class="btn btn-primary">Send Message
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+  </button>
+</form>
       <div class="contact-divider">or reach out directly</div>
       <div class="contact-actions">
         <a href="mailto:riteshmahara77@gmail.com" class="btn btn-primary">Send an Email
