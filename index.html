@@ -1347,13 +1347,13 @@ input, textarea { font: inherit; }
     </div>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I am a B.Tech Computer Science and Engineering student at SRM Institute of Science and Technology with a <strong style="color: var(--accent);">9.44 CGPA</strong>. My research focuses on AI-driven satellite data fusion for urban heat island mitigation — work published as a first author at IEEE ICIRCA 2026.</p>
-        <p>Beyond research, I build full-stack ML systems: live network intrusion detection with 99.5% accuracy, F1 race strategy analytics, and agricultural marketplaces connecting farmers to buyers. I am currently learning Django and scaling my backend engineering skills.</p>
+        <p>I am a B.Tech Computer Science and Engineering student at SRM Institute of Science and Technology with a <strong style="color: var(--accent);">9.45 CGPA</strong>. My research focuses on AI-driven satellite data fusion for urban heat island mitigation — work published as a first author at IEEE ICIRCA 2026.</p>
+        <p>Beyond research, I build full-stack ML systems: a cloud-native fraud detection pipeline processing real-time transactions on Kubernetes, an AI-powered flight route optimizer combining graph algorithms with generative AI, and agricultural marketplaces connecting farmers to buyers. I am currently learning Django and scaling my backend engineering skills.</p>
         <p>I am passionate about Applied ML, GeoAI & remote sensing, MLOps, and production-grade full-stack deployment.</p>
       </div>
       <div class="about-facts reveal">
         <div class="fact-card">
-          <div class="fact-card-value">9.44</div>
+          <div class="fact-card-value">9.45</div>
           <div class="fact-card-label">CGPA · Computer Science<br/>SRM Institute of Science & Technology</div>
         </div>
         <div class="fact-card">
@@ -1429,20 +1429,20 @@ input, textarea { font: inherit; }
 
       <div class="project-card reveal-left">
         <div class="project-title-row">
-          <h3>Self-Healing Network ML</h3>
-          <span class="project-duration">Oct 2025 – Jan 2026</span>
+          <h3>Radar Engine – Cloud-Native Fraud Detection Pipeline</h3>
+          <span class="project-duration">Systems Project</span>
         </div>
-        <p class="project-desc">Built a live network intrusion detection service using a Scapy promiscuous-mode sniffer feeding a FastAPI inference endpoint. Random Forest trained on NSL-KDD (41 features) reaches 99.5% accuracy (F1 0.92) at ~12 ms per packet. Added an MLOps drift-detection loop with Evidently AI (Kolmogorov-Smirnov tests) that retrains and replaces the classifier without downtime.</p>
+        <p class="project-desc">Event-driven fraud detection pipeline built as a systems-design exercise around bursty, high-frequency transaction traffic. An async FastAPI gateway feeds an Apache Kafka buffer, decoupled from an independently-scalable XGBoost inference consumer, with Redis for velocity features and PostgreSQL as the durable ledger. Deployed as microservices on Kubernetes; sustained ~220 req/s end-to-end with zero failed requests under local load testing.</p>
         <div class="project-tech">
           <span>Python</span>
           <span>FastAPI</span>
-          <span>Scapy</span>
-          <span>Scikit-learn</span>
-          <span>Evidently AI</span>
-          <span>Streamlit</span>
+          <span>Kafka</span>
+          <span>Kubernetes</span>
+          <span>XGBoost</span>
+          <span>Next.js</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/LEAGAIZEN/self-healing-network-ml" target="_blank" rel="noopener">
+          <a href="https://github.com/Jamessshhh/Stripe-radarclone" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
             GitHub
           </a>
@@ -1451,20 +1451,24 @@ input, textarea { font: inherit; }
 
       <div class="project-card reveal-right">
         <div class="project-title-row">
-          <h3>PitGenius – F1 Race Strategy Analyzer</h3>
-          <span class="project-duration">Sep 2025 – Present</span>
+          <h3>SkyLink AI – Intelligent Flight Route Optimizer</h3>
+          <span class="project-duration">Sep 2025 – Nov 2025</span>
         </div>
-        <p class="project-desc">Built a Formula 1 strategy analyzer over 2023–2024 race telemetry to study pit stop timing and tyre degradation. Designed custom metrics (Overtake Pressure Index, Strategic Efficiency Score) to compare driver consistency and team strategy. Surfaced findings through a Streamlit + Plotly dashboard.</p>
+        <p class="project-desc">Full-stack travel platform combining graph theory, machine learning, and generative AI to solve flight routing problems. Uses Dijkstra's algorithm via NetworkX to compute optimal routes across thousands of global airports, a Random Forest regressor for ticket price prediction, and a Llama 3 (Groq) travel assistant for context-aware destination advice, plus a natural-language flight search parser and per-itinerary carbon footprint tracking.</p>
         <div class="project-tech">
           <span>Python</span>
-          <span>FastF1</span>
-          <span>Pandas</span>
+          <span>NetworkX</span>
           <span>Scikit-learn</span>
-          <span>Plotly</span>
+          <span>Groq / Llama 3</span>
+          <span>Folium</span>
           <span>Streamlit</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/Jamessshhh/PitGenius" target="_blank" rel="noopener">
+          <a href="https://skylink-ai-mlig9fjrd4tx5jihgaceb8.streamlit.app" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live Demo
+          </a>
+          <a href="https://github.com/Jamessshhh/skylink-ai" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
             GitHub
           </a>
@@ -1474,7 +1478,7 @@ input, textarea { font: inherit; }
       <div class="project-card reveal-left">
         <div class="project-title-row">
           <h3>FarmLink KrishiSetu – Agriculture Marketplace</h3>
-          <span class="project-duration">Jan 2025 – May 2025</span>
+          <span class="project-duration">May 2025 – Dec 2025</span>
         </div>
         <p class="project-desc">Full-stack marketplace for farm equipment rentals and direct crop sales between farmers and buyers. Includes a crop price prediction module and weather-alert integration for planting decisions. Deployed on Vercel with Cloudinary for image storage.</p>
         <div class="project-tech">
@@ -1488,7 +1492,7 @@ input, textarea { font: inherit; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Live Demo
           </a>
-          <a href="https://github.com/Jamessshhh" target="_blank" rel="noopener">
+          <a href="https://github.com/Jamessshhh/farmlink-krishisetu" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
             GitHub
           </a>
@@ -1500,33 +1504,39 @@ input, textarea { font: inherit; }
 
 <section id="publication" style="padding: var(--section-py) 0;">
   <div class="container">
-    <div class="section-header reveal-scale">
-      <div class="section-label">Publication</div>
-      <h2 class="section-title">IEEE research —<br/>first author</h2>
-    </div>
-    <div class="pub-card reveal-scale">
-      <div class="pub-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c6 3 10 0 12-2v-5"/></svg>
+<div class="section-header reveal-scale">
+<div class="section-label">Publication</div>
+<h2 class="section-title">IEEE research —<br/>first author</h2>
+</div>
+<div class="pub-card reveal-scale">
+<div class="pub-badge">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c6 3 10 0 12-2v-5"/></svg>
         Published · ICIRCA 2026
-      </div>
-      <h3>AI-Driven Satellite Data Fusion for Urban Heat Island Mitigation</h3>
-      <p class="pub-authors"><strong>R. Mahara</strong>, K. Tandon, and C. Venkatesh</p>
-      <p class="pub-conference">7th IEEE International Conference on Inventive Research in Computing Applications (ICIRCA 2026), Coimbatore, India, June 2026</p>
-      <div class="pub-stats">
-        <div class="pub-stat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+</div>
+<h3><a href="https://ieeexplore.ieee.org/document/11570461" target="_blank" rel="noopener" class="pub-title-link">AI-Driven Satellite Data Fusion for Urban Heat Island Mitigation</a></h3>
+<p class="pub-authors"><strong>R. Mahara</strong>, K. Tandon, and C. Venkatesh</p>
+<p class="pub-conference">7th IEEE International Conference on Inventive Research in Computing Applications (ICIRCA 2026), Coimbatore, India, June 2026</p>
+<div class="pub-stats">
+<div class="pub-stat">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           First Author
-        </div>
-        <div class="pub-stat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+</div>
+<div class="pub-stat">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           91.3% Accuracy · Random Forest
-        </div>
-        <div class="pub-stat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+</div>
+<div class="pub-stat">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           155,000 m² Cooling Zones Mapped
-        </div>
-      </div>
-    </div>
+</div>
+</div>
+<div class="pub-links">
+<a href="https://ieeexplore.ieee.org/document/11570461" target="_blank" rel="noopener" class="pub-link">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Read on IEEE Xplore
+</a>
+</div>
+</div>
   </div>
 </section>
 
@@ -1557,7 +1567,7 @@ input, textarea { font: inherit; }
         </p>
       </div>
       <div class="edu-cgpa">
-        <div class="edu-cgpa-value">9.44</div>
+        <div class="edu-cgpa-value">9.45</div>
         <div class="edu-cgpa-label">CGPA / 10</div>
       </div>
     </div>
