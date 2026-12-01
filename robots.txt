@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://riteshmahara.com.np/sitemap.xml

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5A9BFF"/>
+      <stop offset="1" stop-color="#8A5DFF"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.15" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#5A9BFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5A9BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.9" cy="0.95" r="0.6">
+      <stop offset="0" stop-color="#8A5DFF" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#8A5DFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#080808"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="url(#g)"/>
+
+  <text x="80" y="150" font-family="Courier New, monospace" font-size="24" letter-spacing="4" fill="#5A9BFF">RESEARCH · GEOAI · ML SYSTEMS</text>
+  <text x="80" y="290" font-family="Helvetica, Arial, sans-serif" font-size="108" font-weight="700" fill="#FFFFFF">Ritesh Mahara</text>
+  <text x="80" y="370" font-family="Helvetica, Arial, sans-serif" font-size="40" fill="#9a9a9a">Machine Learning Engineer &amp; GeoAI Researcher</text>
+
+  <rect x="80" y="430" width="470" height="56" rx="12" fill="none" stroke="#5A9BFF" stroke-opacity="0.4"/>
+  <text x="104" y="466" font-family="Courier New, monospace" font-size="24" fill="#FFFFFF">First-author · IEEE ICIRCA 2026</text>
+
+  <text x="80" y="570" font-family="Courier New, monospace" font-size="26" fill="#9a9a9a">riteshmahara.com.np</text>
+</svg>
