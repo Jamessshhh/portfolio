@@ -54,7 +54,7 @@
       "url": "https://ieeexplore.ieee.org/document/11570461",
       "datePublished": "2026-06",
       "author": { "@id": "https://riteshmahara.com.np/#person" },
-      "isPartOf": { "@type": "Event", "name": "7th IEEE International Conference on Inventive Research in Computing Applications (ICIRCA 2026)" },
+      "publication": { "@type": "PublicationEvent", "name": "7th IEEE International Conference on Inventive Research in Computing Applications (ICIRCA 2026)" },
       "publisher": { "@type": "Organization", "name": "IEEE" }
     },
     {
@@ -151,7 +151,7 @@ input, textarea { font: inherit; }
 .nav-hamburger { display: none; background: none; border: none; color: var(--fg); width: 36px; height: 36px; padding: 6px; }
 
 .mobile-drawer {
-  position: fixed; top: 0; right: -100%; width: min(320px, 80vw); height: 100vh;
+  position: fixed; top: 0; right: -100%; width: min(320px, 80vw); height: 100vh; height: 100dvh;
   background: rgba(7,7,9,0.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
   border-left: 1px solid var(--border); z-index: 1001; padding: 96px 32px 32px;
   transition: right 0.35s cubic-bezier(0.16,1,0.3,1); display: flex; flex-direction: column; gap: 8px;
@@ -588,11 +588,63 @@ input, textarea { font: inherit; }
   .hero-badge { font-size: 11px; }
   .metric { padding: 22px 18px; }
 }
+
+/* ─── Additions ─── */
+[hidden]{display:none!important}
+.nav-right{display:flex;align-items:center;gap:14px}
+.clock{display:none;font:500 12px var(--font-mono);color:var(--muted);white-space:nowrap}
+.clock::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px}
+.kbd{font:500 12px var(--font-mono);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:6px 10px;transition:color .2s,border-color .2s}
+.kbd:hover{color:var(--fg);border-color:var(--muted)}
+.nav-resume{font-size:13px;font-weight:510;border:1px solid rgba(90,155,255,.35);border-radius:10px;padding:7px 14px;transition:background .2s}
+.nav-resume:hover{background:rgba(90,155,255,.1)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-28px 0 28px}
+.chip{font:500 12px var(--font-mono);padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:none;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.chip:hover{color:var(--fg)}
+.chip.on{color:var(--fg);border-color:rgba(90,155,255,.5);background:rgba(90,155,255,.1)}
+.arch{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.arch-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.arch-stage{overflow-x:auto}
+.arch svg{display:block;width:100%;min-width:900px;height:auto}
+.arch .n rect,.arch .n path,.arch .n ellipse{fill:#0b0b0f;stroke:#2a2a35;stroke-width:1.2;transition:stroke .2s}
+.arch .n.x rect{fill:none;stroke-dasharray:3 4}
+.arch .n.hv{outline:none}
+.arch .n.hv:hover :is(rect,path,ellipse),.arch .n.hv:focus :is(rect,path,ellipse){stroke:var(--accent)}
+.arch .e{fill:none;stroke:#4a4f63;stroke-width:1.4;marker-end:url(#ah)}
+.arch .e.d{stroke-dasharray:3 4}
+.arch .lb{font:10.5px var(--font-mono);fill:var(--muted)}
+.arch .t1{font:500 13px var(--font-body);fill:var(--fg)}
+.arch .t2{font:11px var(--font-mono);fill:var(--muted)}
+.arch .pk{fill:var(--accent);filter:drop-shadow(0 0 4px var(--accent))}
+.arch-info{font:13px/1.6 var(--font-mono);color:var(--muted);min-height:3.3em;margin-top:8px}
+.arch-info b{color:var(--accent);font-weight:500}
+.pal{position:fixed;inset:0;z-index:2000;display:none;align-items:flex-start;justify-content:center;padding:14vh 16px 0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pal.open{display:flex}
+.pal-box{width:min(560px,100%);background:#0c0c10;border:1px solid #23232c;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pal-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);font-family:var(--font-mono)}
+.pal-in b{color:var(--green);font-weight:500}
+.pal-in input{flex:1;background:none;border:0;outline:0;color:var(--fg);font-size:14px}
+.pal-list{max-height:min(50vh,360px);overflow:auto;padding:6px;list-style:none}
+.pal-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;font:13px var(--font-mono);color:var(--muted);cursor:pointer}
+.pal-list li small{opacity:.6;font-size:11px}
+.pal-list li.sel{background:rgba(90,155,255,.12);color:var(--fg)}
+.pal-hint{padding:8px 16px;border-top:1px solid var(--border);font:11px var(--font-mono);color:#6b6b78}
+.flash{outline:2px solid rgba(90,155,255,.6);outline-offset:4px}
+/* hover lift + transitions lost to .reveal-*.visible (same specificity, later in file) */
+.project-card.visible:hover{transform:translateY(-4px)}
+.cert-card.visible:hover,.skill-category.visible:hover{transform:translateY(-2px)}
+.project-card.visible,.cert-card.visible,.skill-category.visible{transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .35s,border-color .3s,box-shadow .35s}
+@media (min-width:1400px){.clock{display:block}}
+@media (max-width:1180px){.nav-links{display:none}.nav-hamburger{display:flex}}
+@media (max-width:640px){.nav-resume{display:none}}
 </style>
+<noscript><style>.reveal,.reveal-left,.reveal-right,.reveal-scale{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7088"/></marker></defs>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></g></symbol>
   <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></g></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></g></symbol>
@@ -624,14 +676,19 @@ input, textarea { font: inherit; }
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <div class="nav-right">
+    <span class="clock" id="npt" title="Kathmandu, UTC+5:45"></span>
+    <button class="kbd" id="kbdBtn" aria-label="Open command palette">Ctrl K</button>
+    <a class="nav-resume" href="Ritesh_Mahara_Resume.pdf" download="Ritesh_Mahara_Resume.pdf">Resume</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
+    </div>
   </div>
 </nav>
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
-<div class="mobile-drawer" id="mobileDrawer">
+<div class="mobile-drawer" id="mobileDrawer" inert>
   <a href="#about">About</a>
   <a href="#projects">Projects</a>
   <a href="#publication">Publication</a>
@@ -640,6 +697,8 @@ input, textarea { font: inherit; }
   <a href="#skills">Skills</a>
   <a href="#certifications">Certifications</a>
   <a href="#contact">Contact</a>
+  <a href="Ritesh_Mahara_Resume.pdf" download="Ritesh_Mahara_Resume.pdf">Resume</a>
+  <a href="#" id="drawerPal">Command palette</a>
 </div>
 
 <!-- ═════════ HERO ═════════ -->
@@ -653,6 +712,7 @@ input, textarea { font: inherit; }
         <p class="hero-desc">I build software end to end: backend services, cloud-native deployments, and ML systems, from satellite data pipelines to Kubernetes. First-author IEEE researcher who likes questions that can be tested properly.</p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">View Projects <svg><use href="#i-arrow"/></svg></a>
+          <a href="Ritesh_Mahara_Resume.pdf" download="Ritesh_Mahara_Resume.pdf" class="btn btn-secondary"><svg><use href="#i-dl"/></svg>Resume</a>
           <a href="https://github.com/Jamessshhh" target="_blank" rel="noopener" class="btn btn-secondary"><svg><use href="#i-gh"/></svg>GitHub</a>
           <a href="mailto:riteshmahara77@gmail.com" class="btn btn-ghost">Contact <svg><use href="#i-mail"/></svg></a>
         </div>
@@ -693,7 +753,7 @@ input, textarea { font: inherit; }
     <div class="metrics reveal">
       <div class="metric">
         <div class="metric-value" data-count="220" data-dec="0" data-prefix="~">~220</div>
-        <div class="metric-label">req/s sustained, 0 failures<br/>Radar Engine pipeline</div>
+        <div class="metric-label">req/s sustained, 0 failures<br/>Radar Engine · local load test</div>
       </div>
       <div class="metric">
         <div class="metric-value" data-count="91.3" data-dec="1" data-suffix="%">91.3%</div>
@@ -755,9 +815,15 @@ input, textarea { font: inherit; }
       <h2 class="section-title">Selected work in<br/>research & software systems</h2>
     </div>
 
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="chip on" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="backend" aria-pressed="false">Backend &amp; Cloud</button>
+      <button class="chip" data-f="ml" aria-pressed="false">ML &amp; Research</button>
+    </div>
+
     <div class="projects-grid">
 
-      <div class="project-card featured reveal-scale">
+      <div data-slug="uhi" data-cat="ml" class="project-card featured reveal-scale">
         <img class="project-shot" src="img/uhi.png" alt="Urban heat island cooling-zone map from the Streamlit dashboard" loading="lazy" onerror="this.remove()">
         <div class="featured-badge">Featured · Published Research</div>
         <div class="project-title-row">
@@ -776,7 +842,7 @@ input, textarea { font: inherit; }
         </div>
       </div>
 
-      <div class="project-card featured reveal-scale">
+      <div data-slug="pitchxt" data-cat="ml" class="project-card featured reveal-scale">
         <img class="project-shot" src="img/pitchxt.png" alt="pitchxt value of controlled space on a football pitch" loading="lazy" onerror="this.remove()">
         <div class="featured-badge">Featured · Sports Analytics Research</div>
         <div class="project-title-row">
@@ -794,7 +860,7 @@ input, textarea { font: inherit; }
         </div>
       </div>
 
-      <div class="project-card reveal-left">
+      <div data-slug="latent" data-cat="ml" class="project-card reveal-left">
         <img class="project-shot" src="img/latent.png" alt="LATENT scheduling trade-off between mean latency and p99" loading="lazy" onerror="this.remove()">
         <div class="project-title-row">
           <h3>LATENT — Uncertainty-Aware LLM Inference Scheduling</h3>
@@ -811,7 +877,7 @@ input, textarea { font: inherit; }
         </div>
       </div>
 
-      <div class="project-card reveal-right">
+      <div data-slug="eo-synth" data-cat="ml backend" class="project-card reveal-right">
         <img class="project-shot" src="img/eo-synth.png" alt="eo-synth research dossier interface" loading="lazy" onerror="this.remove()">
         <div class="project-title-row">
           <h3>eo-synth — Autonomous GeoAI Research Agent</h3>
@@ -830,21 +896,33 @@ input, textarea { font: inherit; }
       </div>
     </div>
 
+    <div class="arch reveal" id="arch">
+      <div class="arch-head">
+        <div class="projects-sub" style="margin:0">Architecture</div>
+        <div class="filters" style="margin:0" role="group" aria-label="Choose diagram">
+          <button class="chip on" data-a="radar" aria-pressed="true">Radar Engine</button>
+          <button class="chip" data-a="eo" aria-pressed="false">eo-synth</button>
+        </div>
+      </div>
+      <div class="arch-stage"><div id="archRadar"></div><div id="archEo" hidden></div></div>
+      <p class="arch-info" id="archInfo" aria-live="polite"></p>
+    </div>
+
     <div class="projects-sub reveal">More projects</div>
     <div class="projects-grid">
-      <div class="project-card compact reveal-left">
+      <div data-slug="radar" data-cat="backend" class="project-card compact reveal-left">
         <div class="project-title-row"><h3>Radar Engine — Fraud Detection Pipeline</h3><span class="project-duration">Systems</span></div>
         <p class="project-desc">Event-driven pipeline: async FastAPI gateway → Kafka → XGBoost consumer, with Redis velocity features and a PostgreSQL ledger, deployed on Kubernetes. Sustained ~220 req/s with zero failed requests in local load testing.</p>
         <div class="project-tech"><span>FastAPI</span><span>Kafka</span><span>Kubernetes</span><span>XGBoost</span><span>Next.js</span></div>
         <div class="project-links"><a href="https://github.com/Jamessshhh/Stripe-radarclone" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a></div>
       </div>
-      <div class="project-card compact reveal-right">
+      <div data-slug="devops" data-cat="backend" class="project-card compact reveal-right">
         <div class="project-title-row"><h3>Enterprise DevOps Platform — GitOps & Kubernetes</h3><span class="project-duration">Oct 2025</span></div>
         <p class="project-desc">GitHub Actions → DockerHub → ArgoCD → Kubernetes with zero-touch deployments. Cluster provisioned with Terraform, with Prometheus, Grafana, and AlertManager deployed via Helm.</p>
         <div class="project-tech"><span>Terraform</span><span>ArgoCD</span><span>Helm</span><span>Prometheus</span><span>Docker</span></div>
         <div class="project-links"><a href="https://github.com/Jamessshhh/devops-project" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a></div>
       </div>
-      <div class="project-card compact reveal-left">
+      <div data-slug="skylink" data-cat="ml" class="project-card compact reveal-left">
         <div class="project-title-row"><h3>SkyLink AI — Flight Route Optimizer</h3><span class="project-duration">Sep – Nov 2025</span></div>
         <p class="project-desc">Dijkstra routing over global airports with NetworkX, a Random Forest ticket-price model, a Llama 3 (Groq) travel assistant, and per-itinerary carbon footprint tracking.</p>
         <div class="project-tech"><span>NetworkX</span><span>Scikit-learn</span><span>Groq / Llama 3</span><span>Streamlit</span></div>
@@ -853,7 +931,7 @@ input, textarea { font: inherit; }
           <a href="https://github.com/Jamessshhh/skylink-ai" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
         </div>
       </div>
-      <div class="project-card compact reveal-right">
+      <div data-slug="farmlink" data-cat="backend" class="project-card compact reveal-right">
         <div class="project-title-row"><h3>FarmLink KrishiSetu — Agriculture Marketplace</h3><span class="project-duration">2025</span></div>
         <p class="project-desc">Full-stack marketplace for farm equipment rentals and direct crop sales, with crop price prediction and weather-alert integration.</p>
         <div class="project-tech"><span>Django</span><span>PostgreSQL</span><span>Vercel</span><span>Cloudinary</span></div>
@@ -1077,6 +1155,14 @@ input, textarea { font: inherit; }
   <a href="#" class="footer-back" id="backToTopBtn"><svg><use href="#i-up"/></svg>Back to top</a>
 </footer>
 
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal-box">
+    <div class="pal-in"><b>$</b><input id="palIn" placeholder="type a command, or help" autocomplete="off" spellcheck="false" aria-label="Command" /></div>
+    <ul class="pal-list" id="palList" role="listbox"></ul>
+    <div class="pal-hint">↑↓ navigate · enter run · esc close</div>
+  </div>
+</div>
+
 <button class="back-to-top" id="backToTopFloating" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
 
 <script>
@@ -1148,7 +1234,8 @@ input, textarea { font: inherit; }
       pts.push([Math.cos(t) * r, y, Math.sin(t) * r]);
     }
     var a = 0, tilt = 0.35, ct = Math.cos(tilt), st = Math.sin(tilt);
-    (function draw(){
+    var vis = false, running = false;
+    function draw(){
       g.clearRect(0, 0, S, S);
       var R = S * 0.34, cx = S / 2, cy = S * 0.36, ca = Math.cos(a), sa = Math.sin(a);
       pts.forEach(function(p){
@@ -1159,8 +1246,9 @@ input, textarea { font: inherit; }
         g.fillStyle = 'rgba(90,155,255,' + (0.12 + al * 0.75) + ')';
         g.beginPath(); g.arc(cx + x1 * R, cy + y2 * R, 0.7 + al * 1.3, 0, 6.283); g.fill();
       });
-      if (!reduceMotion) { a += 0.004; requestAnimationFrame(draw); }
-    })();
+      if (!reduceMotion && vis) { a += 0.004; requestAnimationFrame(draw); } else running = false;
+    }
+    new IntersectionObserver(function(en){ vis = en[0].isIntersecting; if (vis && !running) { running = true; draw(); } }).observe(c);
   })();
 
   /* ─── Hero terminal ─── */
@@ -1172,7 +1260,8 @@ input, textarea { font: inherit; }
       { cmd: true,  s: 'cat stack.txt' },
       { cmd: false, s: 'python · fastapi · kubernetes · pytorch · kafka' },
       { cmd: true,  s: 'git log -1 --oneline' },
-      { cmd: false, s: 'ieee icirca 2026 · first author' }
+      { cmd: false, s: 'ieee icirca 2026 · first author' },
+      { cmd: false, s: '→ press ⌘K / ctrl+K to explore' }
     ];
     function mk(item) {
       var d = document.createElement('div');
@@ -1236,7 +1325,7 @@ input, textarea { font: inherit; }
   /* ─── Mobile drawer ─── */
   var drawer = document.getElementById('mobileDrawer');
   var overlay = document.getElementById('drawerOverlay');
-  function toggleDrawer() { drawer.classList.toggle('open'); overlay.classList.toggle('open'); }
+  function toggleDrawer() { var o = drawer.classList.toggle('open'); overlay.classList.toggle('open', o); drawer.inert = !o; document.getElementById('hamburger').setAttribute('aria-expanded', o); }
   document.getElementById('hamburger').addEventListener('click', toggleDrawer);
   overlay.addEventListener('click', toggleDrawer);
   document.querySelectorAll('#mobileDrawer a').forEach(function(a){ a.addEventListener('click', toggleDrawer); });
@@ -1359,6 +1448,168 @@ input, textarea { font: inherit; }
       }
     })();
   }
+  /* ─── Filters ─── */
+  var fChips = document.querySelectorAll('[data-f]'), pCards = document.querySelectorAll('.project-card[data-slug]'), moreSub = document.querySelector('.projects-sub.reveal');
+  function setFilter(f) {
+    fChips.forEach(function(c){ var on = c.dataset.f === f; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+    pCards.forEach(function(c){ c.hidden = !(f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1); });
+    moreSub.hidden = ![].some.call(document.querySelectorAll('.project-card.compact[data-slug]'), function(c){ return !c.hidden; });
+  }
+  fChips.forEach(function(c){ c.addEventListener('click', function(){ setFilter(c.dataset.f); }); });
+
+  /* ─── 3D tilt (regular + compact cards, pointer devices only) ─── */
+  if (window.matchMedia('(hover:hover)').matches && !reduceMotion) {
+    document.querySelectorAll('.project-card:not(.featured)').forEach(function(c){
+      c.addEventListener('mouseenter', function(){ c.style.transition = 'transform .12s ease-out, border-color .35s, box-shadow .35s'; });
+      c.addEventListener('mousemove', function(e){
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = 'perspective(900px) rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 5) + 'deg) translateY(-4px)';
+      });
+      c.addEventListener('mouseleave', function(){ c.style.transition = ''; c.style.transform = ''; });
+    });
+  }
+
+  /* ─── Pause featured border animation offscreen ─── */
+  var fbObs = new IntersectionObserver(function(en){ en.forEach(function(x){ x.target.style.animationPlayState = x.isIntersecting ? 'running' : 'paused'; }); });
+  document.querySelectorAll('.project-card.featured').forEach(function(c){ fbObs.observe(c); });
+
+  /* ─── Kathmandu clock ─── */
+  var npt = document.getElementById('npt');
+  function tickClock() { npt.textContent = 'NPT ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); }
+  tickClock(); setInterval(tickClock, 15000);
+
+  /* ─── Architecture diagrams ─── */
+  var archInfo = document.getElementById('archInfo'), archCur = 'radar';
+  var archBase = {
+    radar: 'Deployed on Kubernetes · ~220 req/s sustained with 0 failures in local load testing. Hover or focus a node.',
+    eo: 'Plain-language query in, cited dossier with a Google Earth Engine script out. Hover or focus a node.'
+  };
+  function archText(g) {
+    archInfo.textContent = '';
+    if (!g) { archInfo.textContent = archBase[archCur]; return; }
+    var b = document.createElement('b'); b.textContent = g.getAttribute('data-t'); archInfo.appendChild(b);
+    archInfo.appendChild(document.createTextNode(' — ' + g.getAttribute('data-r')));
+  }
+  function buildArch(host, W, H, label, nodes, edges) {
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + '">', pk = '';
+    edges.forEach(function(e, i){
+      s += '<path class="e' + (e.d ? ' d' : '') + '" d="' + e.p + '"' + (e.b ? ' style="marker-start:url(#ah)"' : '') + '/>';
+      if (e.l) s += '<text class="lb" x="' + e.lx + '" y="' + e.ly + '" text-anchor="' + (e.a || 'middle') + '">' + e.l + '</text>';
+      if (!e.d && !reduceMotion) pk += '<circle class="pk" r="3"><animateMotion dur="2.2s" begin="' + (i * .45) + 's" repeatCount="indefinite" path="' + e.p + '"/></circle>';
+    });
+    nodes.forEach(function(n){
+      var cx = n.x + n.w / 2, cy = n.y + n.h / 2, o = n.db ? 5 : 0, hw = n.w / 2, bh = n.h - 18;
+      s += '<g class="n' + (n.r ? ' hv' : '') + (n.side ? ' x' : '') + '"' + (n.r ? ' tabindex="0" data-t="' + n.t + '" data-r="' + n.r + '"' : '') + '>' +
+        (n.db ? '<path d="M' + n.x + ' ' + (n.y + 9) + 'v' + bh + 'a' + hw + ' 9 0 0 0 ' + n.w + ' 0v-' + bh + 'a' + hw + ' 9 0 0 0 -' + n.w + ' 0z"/><ellipse cx="' + cx + '" cy="' + (n.y + 9) + '" rx="' + hw + '" ry="9"/>'
+               : '<rect x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + n.h + '" rx="8"/>') +
+        '<text class="t1" x="' + cx + '" y="' + (cy + o + (n.s ? -3 : 4)) + '" text-anchor="middle">' + n.t + '</text>' +
+        (n.s ? '<text class="t2" x="' + cx + '" y="' + (cy + o + 14) + '" text-anchor="middle">' + n.s + '</text>' : '') + '</g>';
+    });
+    host.innerHTML = s + pk + '</svg>';
+  }
+  buildArch(document.getElementById('archRadar'), 1200, 300, 'Radar Engine architecture: client to FastAPI gateway to Kafka to XGBoost consumer, which uses Redis and writes to PostgreSQL, polled by a Next.js dashboard', [
+    { x: 10, y: 122, w: 115, h: 56, t: 'Client', s: 'stress_test.py', r: 'Load generator. Sends transactions to the gateway over HTTP.' },
+    { x: 195, y: 122, w: 125, h: 56, t: 'Ingress Gateway', s: 'FastAPI · async', r: 'Async FastAPI ingress that publishes each transaction to Kafka.' },
+    { x: 385, y: 117, w: 135, h: 66, t: 'Apache Kafka', s: 'transaction buffer', db: 1, r: 'Transaction buffer between ingestion and scoring.' },
+    { x: 585, y: 122, w: 170, h: 56, t: 'ML Inference Consumer', s: 'Python · XGBoost', r: 'Consumes events, scores them with XGBoost using Redis velocity features, and records every evaluation.' },
+    { x: 845, y: 42, w: 120, h: 66, t: 'Redis', s: 'fast lookups', db: 1, r: 'Fast lookups for velocity features.' },
+    { x: 845, y: 192, w: 120, h: 66, t: 'PostgreSQL', s: 'durable ledger', db: 1, r: 'Durable ledger written on every evaluation.' },
+    { x: 1035, y: 197, w: 150, h: 56, t: 'Command Center', s: 'Next.js dashboard', r: 'Next.js dashboard that polls the ledger.' }
+  ], [
+    { p: 'M125 150H195', l: 'HTTP', lx: 160, ly: 140 },
+    { p: 'M320 150H385', l: 'publish', lx: 352, ly: 140 },
+    { p: 'M520 150H585', l: 'consume', lx: 552, ly: 140 },
+    { p: 'M755 150C800 150 800 75 845 75', l: 'velocity features', lx: 838, ly: 62, a: 'end', b: 1 },
+    { p: 'M755 150C800 150 800 225 845 225', l: 'every evaluation', lx: 838, ly: 248, a: 'end' },
+    { p: 'M965 225H1035', l: 'polled', lx: 1000, ly: 215 }
+  ]);
+  buildArch(document.getElementById('archEo'), 1280, 270, 'eo-synth LangGraph pipeline: planner, literature, STAC, evidence validator, synthesizer', [
+    { x: 10, y: 62, w: 150, h: 56, t: 'Planner Node', r: 'Geocodes the query and detects the domain: optical vs thermal.' },
+    { x: 230, y: 62, w: 160, h: 56, t: 'Literature Node', r: 'Grounds methods in OpenAlex literature.' },
+    { x: 460, y: 62, w: 150, h: 56, t: 'STAC Nodes', r: 'Checks real data availability and cloud cover through Planetary Computer and Element84 STAC APIs.' },
+    { x: 700, y: 62, w: 180, h: 56, t: 'Evidence Validator', r: 'Physics-based check that blocks invalid methods, e.g. NDVI used as a temperature proxy.' },
+    { x: 960, y: 62, w: 160, h: 56, t: 'Synthesizer', r: 'Writes the cited Earth Observation scoping dossier with an executable Google Earth Engine script.' },
+    { x: 10, y: 196, w: 150, h: 48, t: 'Optical vs Thermal', side: 1 },
+    { x: 430, y: 196, w: 210, h: 48, t: 'Cloud cover + availability', side: 1 },
+    { x: 705, y: 196, w: 170, h: 48, t: 'e.g. NDVI ≠ LST', side: 1 }
+  ], [
+    { p: 'M160 90H230' }, { p: 'M390 90H460' }, { p: 'M610 90H700' }, { p: 'M880 90H960' },
+    { p: 'M85 118V196', d: 1, l: 'geocode + domain detection', lx: 95, ly: 162, a: 'start' },
+    { p: 'M535 118V196', d: 1, l: 'Planetary Computer / Element84', lx: 545, ly: 162, a: 'start' },
+    { p: 'M790 118V196', d: 1, l: 'blocks hallucinated physics', lx: 800, ly: 162, a: 'start' }
+  ]);
+  archText(null);
+  var archEl = document.getElementById('arch');
+  ['mouseover', 'focusin'].forEach(function(ev){ archEl.addEventListener(ev, function(e){ var g = e.target.closest ? e.target.closest('.hv') : null; if (g) archText(g); }); });
+  archEl.addEventListener('mouseleave', function(){ archText(null); });
+  function setArch(k) {
+    archCur = k;
+    document.querySelectorAll('[data-a]').forEach(function(c){ var on = c.dataset.a === k; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+    document.getElementById('archRadar').hidden = k !== 'radar';
+    document.getElementById('archEo').hidden = k !== 'eo';
+    archText(null);
+  }
+  document.querySelectorAll('[data-a]').forEach(function(c){ c.addEventListener('click', function(){ setArch(c.dataset.a); }); });
+  new IntersectionObserver(function(en){
+    en.forEach(function(x){ archEl.querySelectorAll('svg').forEach(function(sv){ if (sv.pauseAnimations) x.isIntersecting ? sv.unpauseAnimations() : sv.pauseAnimations(); }); });
+  }).observe(archEl);
+
+  /* ─── Command palette (Ctrl/Cmd+K) ─── */
+  var pal = document.getElementById('pal'), palIn = document.getElementById('palIn'), palList = document.getElementById('palList');
+  var CMDS = [], shown = [], sel = 0, prevFocus = null;
+  function cmd(n, d, f) { CMDS.push({ n: n, d: d, f: f }); }
+  function go(h) { var el = document.querySelector(h); if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+  function openProj(k) {
+    setFilter('all');
+    var c = document.querySelector('[data-slug="' + k + '"]'); if (!c) return;
+    c.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    c.classList.add('flash'); setTimeout(function(){ c.classList.remove('flash'); }, 1800);
+  }
+  ['about', 'projects', 'publication', 'experience', 'education', 'skills', 'certifications', 'contact'].forEach(function(k){ cmd(k, 'jump to section', function(){ go('#' + k); }); });
+  cmd('resume', 'download PDF', function(){ var a = document.createElement('a'); a.href = 'Ritesh_Mahara_Resume.pdf'; a.download = 'Ritesh_Mahara_Resume.pdf'; document.body.appendChild(a); a.click(); a.remove(); });
+  cmd('github', 'open profile', function(){ window.open('https://github.com/Jamessshhh', '_blank', 'noopener'); });
+  cmd('linkedin', 'open profile', function(){ window.open('https://www.linkedin.com/in/riteshmahara/', '_blank', 'noopener'); });
+  cmd('email', 'compose a mail', function(){ location.href = 'mailto:riteshmahara77@gmail.com'; });
+  [['uhi', 'IEEE satellite fusion'], ['pitchxt', 'pitch control × xT'], ['latent', 'LLM scheduling'], ['eo-synth', 'GeoAI agent'], ['radar', 'Radar Engine'], ['devops', 'GitOps platform'], ['skylink', 'route optimizer'], ['farmlink', 'marketplace']].forEach(function(p){
+    cmd('open ' + p[0], p[1], function(){ openProj(p[0]); });
+  });
+  cmd('arch radar', 'Radar Engine diagram', function(){ setArch('radar'); go('#arch'); });
+  cmd('arch eo-synth', 'eo-synth diagram', function(){ setArch('eo'); go('#arch'); });
+  function renderPal() {
+    var q = palIn.value.trim().toLowerCase();
+    shown = (!q || q === 'help') ? CMDS : CMDS.filter(function(c){ return c.n.indexOf(q) > -1 || c.d.toLowerCase().indexOf(q) > -1; });
+    sel = Math.min(sel, Math.max(shown.length - 1, 0));
+    palList.textContent = '';
+    if (!shown.length) { var e = document.createElement('li'); e.textContent = 'no match, try help'; palList.appendChild(e); return; }
+    shown.forEach(function(c, i){
+      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('small');
+      a.textContent = c.n; b.textContent = c.d; li.appendChild(a); li.appendChild(b);
+      li.setAttribute('role', 'option'); if (i === sel) li.className = 'sel';
+      li.addEventListener('click', function(){ runCmd(c); });
+      palList.appendChild(li);
+    });
+    var cur = palList.querySelector('.sel'); if (cur) cur.scrollIntoView({ block: 'nearest' });
+  }
+  function openPal() { prevFocus = document.activeElement; pal.classList.add('open'); palIn.value = ''; sel = 0; renderPal(); palIn.focus(); }
+  function closePal() { pal.classList.remove('open'); if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true }); }
+  function runCmd(c) { closePal(); setTimeout(c.f, 50); }
+  pal.addEventListener('mousedown', function(e){ if (e.target === pal) closePal(); });
+  palIn.addEventListener('input', function(){ sel = 0; renderPal(); });
+  palIn.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var n = shown.length; if (n) { sel = (sel + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; renderPal(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown[sel]) runCmd(shown[sel]); }
+    else if (e.key === 'Tab') e.preventDefault();
+  });
+  document.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('open') ? closePal() : openPal(); }
+    else if (e.key === 'Escape') { if (pal.classList.contains('open')) closePal(); else if (drawer.classList.contains('open')) toggleDrawer(); }
+  });
+  var kbdBtn = document.getElementById('kbdBtn');
+  kbdBtn.textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘K' : 'Ctrl K';
+  kbdBtn.addEventListener('click', openPal);
+  document.getElementById('drawerPal').addEventListener('click', function(e){ e.preventDefault(); setTimeout(openPal, 60); });
+  var termEl = document.querySelector('.term');
+  if (termEl) { termEl.style.cursor = 'pointer'; termEl.addEventListener('click', openPal); }
 })();
 </script>
 </body>
