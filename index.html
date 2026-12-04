@@ -495,7 +495,6 @@ input, textarea { font: inherit; }
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
 }
 .footer-copy { font-size: 13px; color: var(--muted); }
-.footer-copy code { font-family: var(--font-mono); font-size: 12px; color: #5e5e6b; margin-left: 12px; }
 .footer-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); transition: color 0.2s; }
 .footer-back:hover { color: var(--accent); }
 .footer-back svg { width: 16px; height: 16px; }
@@ -575,7 +574,6 @@ input, textarea { font: inherit; }
   .edu-card { grid-template-columns: 1fr; }
   .edu-cgpa { text-align: left; flex-direction: row; align-items: center; gap: 12px; }
   .footer { flex-direction: column; text-align: center; }
-  .footer-copy code { display: block; margin: 6px 0 0; }
   .pub-card h3 { max-width: 100%; }
   .pub-card::after { display: none; }
   .project-card.featured { padding: 26px; }
@@ -637,6 +635,7 @@ input, textarea { font: inherit; }
 @media (min-width:1400px){.clock{display:block}}
 @media (max-width:1180px){.nav-links{display:none}.nav-hamburger{display:flex}}
 @media (max-width:640px){.nav-resume{display:none}}
+@media (hover:none){.kbd{display:none}}
 </style>
 <noscript><style>.reveal,.reveal-left,.reveal-right,.reveal-scale{opacity:1;transform:none}</style></noscript>
 </head>
@@ -725,7 +724,7 @@ input, textarea { font: inherit; }
           <div class="hero-orb blue"></div>
           <div class="hero-orb purple"></div>
           <canvas id="globe" aria-hidden="true"></canvas>
-          <div class="term" aria-hidden="true">
+          <div class="term" role="button" tabindex="0" aria-label="Open command palette">
             <div class="term-bar"><i></i><i></i><i></i><span>ritesh@portfolio: ~</span></div>
             <div class="term-body" id="termBody"></div>
           </div>
@@ -1448,6 +1447,7 @@ input, textarea { font: inherit; }
       }
     })();
   }
+
   /* ─── Filters ─── */
   var fChips = document.querySelectorAll('[data-f]'), pCards = document.querySelectorAll('.project-card[data-slug]'), moreSub = document.querySelector('.projects-sub.reveal');
   function setFilter(f) {
@@ -1495,7 +1495,7 @@ input, textarea { font: inherit; }
     edges.forEach(function(e, i){
       s += '<path class="e' + (e.d ? ' d' : '') + '" d="' + e.p + '"' + (e.b ? ' style="marker-start:url(#ah)"' : '') + '/>';
       if (e.l) s += '<text class="lb" x="' + e.lx + '" y="' + e.ly + '" text-anchor="' + (e.a || 'middle') + '">' + e.l + '</text>';
-      if (!e.d && !reduceMotion) pk += '<circle class="pk" r="3"><animateMotion dur="2.2s" begin="' + (i * .45) + 's" repeatCount="indefinite" path="' + e.p + '"/></circle>';
+      if (!e.d && !reduceMotion) pk += '<circle class="pk" r="3"><animateMotion dur="2.2s" begin="' + (-i * .45) + 's" repeatCount="indefinite" path="' + e.p + '"/></circle>';
     });
     nodes.forEach(function(n){
       var cx = n.x + n.w / 2, cy = n.y + n.h / 2, o = n.db ? 5 : 0, hw = n.w / 2, bh = n.h - 18;
@@ -1523,7 +1523,7 @@ input, textarea { font: inherit; }
     { p: 'M755 150C800 150 800 225 845 225', l: 'every evaluation', lx: 838, ly: 248, a: 'end' },
     { p: 'M965 225H1035', l: 'polled', lx: 1000, ly: 215 }
   ]);
-  buildArch(document.getElementById('archEo'), 1280, 270, 'eo-synth LangGraph pipeline: planner, literature, STAC, evidence validator, synthesizer', [
+  buildArch(document.getElementById('archEo'), 1150, 270, 'eo-synth LangGraph pipeline: planner, literature, STAC, evidence validator, synthesizer', [
     { x: 10, y: 62, w: 150, h: 56, t: 'Planner Node', r: 'Geocodes the query and detects the domain: optical vs thermal.' },
     { x: 230, y: 62, w: 160, h: 56, t: 'Literature Node', r: 'Grounds methods in OpenAlex literature.' },
     { x: 460, y: 62, w: 150, h: 56, t: 'STAC Nodes', r: 'Checks real data availability and cloud cover through Planetary Computer and Element84 STAC APIs.' },
@@ -1590,9 +1590,9 @@ input, textarea { font: inherit; }
     });
     var cur = palList.querySelector('.sel'); if (cur) cur.scrollIntoView({ block: 'nearest' });
   }
-  function openPal() { prevFocus = document.activeElement; pal.classList.add('open'); palIn.value = ''; sel = 0; renderPal(); palIn.focus(); }
-  function closePal() { pal.classList.remove('open'); if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true }); }
-  function runCmd(c) { closePal(); setTimeout(c.f, 50); }
+  function openPal() { prevFocus = document.activeElement; pal.classList.add('open'); document.body.style.overflow = 'hidden'; palIn.value = ''; sel = 0; renderPal(); palIn.focus(); }
+  function closePal() { pal.classList.remove('open'); document.body.style.overflow = ''; if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true }); }
+  function runCmd(c) { closePal(); c.f(); }
   pal.addEventListener('mousedown', function(e){ if (e.target === pal) closePal(); });
   palIn.addEventListener('input', function(){ sel = 0; renderPal(); });
   palIn.addEventListener('keydown', function(e){
@@ -1609,7 +1609,11 @@ input, textarea { font: inherit; }
   kbdBtn.addEventListener('click', openPal);
   document.getElementById('drawerPal').addEventListener('click', function(e){ e.preventDefault(); setTimeout(openPal, 60); });
   var termEl = document.querySelector('.term');
-  if (termEl) { termEl.style.cursor = 'pointer'; termEl.addEventListener('click', openPal); }
+  if (termEl) {
+    termEl.style.cursor = 'pointer';
+    termEl.addEventListener('click', openPal);
+    termEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPal(); } });
+  }
 })();
 </script>
 </body>
